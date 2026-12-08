@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-start-node"
+description = "Enables the start_node command without any pre-configured scope."
+commands.allow = ["start_node"]
+
+[[permission]]
+identifier = "deny-start-node"
+description = "Denies the start_node command without any pre-configured scope."
+commands.deny = ["start_node"]

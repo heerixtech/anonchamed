@@ -1,0 +1,29 @@
+{
+  "name": "anonchamed-node-desktop",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "vite build",
+    "check": "svelte-check --tsconfig ./tsconfig.json",
+    "tauri": "tauri"
+  },
+  "dependencies": {
+    "@fontsource-variable/geist": "^5",
+    "@lucide/svelte": "^1.88.0",
+    "@polkadot/api": "17.0.2",
+    "@polkadot/types": "17.0.2",
+    "@polkadot/types-codec": "17.0.2",
+    "@tauri-apps/api": "^2"
+  },
+  "devDependencies": {
+    "@sveltejs/vite-plugin-svelte": "^6.2.4",
+    "@tauri-apps/cli": "^2",
+    "svelte": "^5",
+    "svelte-check": "^4",
+    "typescript": "~5.9.3",
+    "vite": "^7.3.8"
+  },
+  "engines": { "node": "^20.19.0 || >=22.12.0" }
+}

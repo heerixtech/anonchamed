@@ -1,0 +1,12 @@
+{
+  "identifier": "operator",
+  "description": "Allow the local operator window to control its resource node.",
+  "windows": ["main"],
+  "permissions": [
+    "allow-dashboard",
+    "allow-save-settings",
+    "allow-start-node",
+    "allow-stop-node",
+    "allow-import-object"
+  ]
+}
