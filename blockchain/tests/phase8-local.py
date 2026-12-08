@@ -179,7 +179,21 @@ def executable(value):
     return str(Path(value).resolve(strict=True))
 
 
-def exercise(node, powershell, root):
+def local_raw_spec(value):
+    try:
+        path = Path(value).resolve(strict=True)
+        document = json.loads(path.read_text(encoding="utf-8-sig"))
+    except (OSError, ValueError) as error:
+        raise argparse.ArgumentTypeError(str(error)) from error
+    if not isinstance(document, dict) or document.get("bootNodes") != []:
+        raise argparse.ArgumentTypeError("the loopback chain spec must have an empty bootNodes list")
+    genesis = document.get("genesis")
+    if not isinstance(genesis, dict) or not isinstance(genesis.get("raw"), dict):
+        raise argparse.ArgumentTypeError("the loopback chain spec must contain raw genesis storage")
+    return str(path)
+
+
+def exercise(node, powershell, root, chain="local", network_backend=None):
     tcp_a, tcp_b, rpc_a, rpc_b = free_ports(4)
     rpcs = (rpc_a, rpc_b)
     alice = root / "alice-network-key"
@@ -194,18 +208,23 @@ def exercise(node, powershell, root):
 
         def start(index, suffix):
             authority = ("alice", "bob")[index]
-            return launch(children, root, [
-                node, "--chain", "local", f"--{authority}", "--validator", "--force-authoring",
+            command = [
+                node, "--chain", chain, f"--{authority}", "--validator", "--force-authoring",
                 "--base-path", str(root / authority), "--node-key-file", str(keys[index]),
                 "--listen-addr", f"/ip4/127.0.0.1/tcp/{(tcp_a, tcp_b)[index]}",
                 "--public-addr", addresses[index], "--bootnodes", addresses[1 - index],
                 "--reserved-nodes", addresses[1 - index], "--reserved-only",
                 "--rpc-port", str(rpcs[index]), "--rpc-methods", "safe",
                 "--no-telemetry", "--no-mdns", "--no-prometheus", "--no-private-ip",
-            ], f"{authority}-{suffix}.log")
+            ]
+            if network_backend:
+                command.extend(["--network-backend", network_backend])
+            return launch(children, root, command, f"{authority}-{suffix}.log")
 
         original = [start(index, "initial") for index in range(2)]
         wait(lambda: all(rpc(port, "system_health")["peers"] >= 1 for port in rpcs), "both validators to peer")
+        genesis_hashes = [rpc(port, "chain_getBlockHash", 0) for port in rpcs]
+        assert genesis_hashes[0] and genesis_hashes[0] == genesis_hashes[1], genesis_hashes
         for port in rpcs:
             reply = rpc_reply(port, "system_addReservedPeer", "invalid-local-test-address")
             assert reply.get("error", {}).get("message") == "RPC call is unsafe to be called externally", reply
@@ -254,6 +273,8 @@ def exercise(node, powershell, root):
         assert rpc(rpc_b, "system_localPeerId") == peers[1]
         assert replacement.poll() is None
         return {
+            "genesis_block_hash": genesis_hashes[0],
+            "network_backend": network_backend,
             "initial_finalized": initial, "partition_finalized": after,
             "partition_best_before": best_before, "partition_best_after": best_after,
             "recovered_finalized": recovered, "recovery_seconds": round(recovery_seconds, 2),
@@ -339,14 +360,20 @@ if __name__ == "__main__":
     parser.add_argument("--node", type=executable)
     parser.add_argument("--resource-node", type=executable)
     parser.add_argument("--powershell", default="powershell.exe")
+    parser.add_argument("--chain-spec", type=local_raw_spec, help="Use a saved raw local spec with Alice/Bob and no bootnodes")
+    parser.add_argument("--network-backend", choices=("libp2p", "litep2p"))
     args = parser.parse_args()
     if not args.node and not args.resource_node:
         parser.error("supply --node, --resource-node, or both")
+    if not args.node and (args.chain_spec or args.network_backend):
+        parser.error("--chain-spec and --network-backend require --node")
     root = Path(tempfile.mkdtemp(prefix="anonchamed-phase8-local-"))
     print(f"Local test logs: {root}", flush=True)
     evidence = {}
     if args.node:
-        evidence["validators"] = exercise(args.node, args.powershell, root)
+        evidence["validators"] = exercise(
+            args.node, args.powershell, root, args.chain_spec or "local", args.network_backend,
+        )
     if args.resource_node:
         evidence["resources"] = exercise_resources(args.resource_node, args.powershell, root)
     report = json.dumps(evidence, indent=2)

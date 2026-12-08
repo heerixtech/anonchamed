@@ -14,6 +14,14 @@ python -B -u blockchain/tests/phase8-local.py `
 
 The harness uses loopback addresses, safe RPC, disposable keys, and separate temporary data directories. It writes a `report.json` next to the process logs and stops the processes it starts. The report records CPU seconds used between two samples, working-set bytes and private bytes at the second sample, and file lengths. Validator measurements come from a connected idle period after finality starts. Resource measurements cover three sequential fresh readers of the same 1 MiB object on loopback. Reported latency includes process startup, discovery, transfer, verification, and local disk writes. File lengths are apparent sizes. These measurements provide a development baseline for the tested host and workload.
 
+To rehearse the litep2p profile against a saved genesis on one PC, supply a raw `local` chain spec with the development Alice and Bob authorities and an empty bootnode list. The harness compares both genesis block hashes and runs the partition and restart sequence with mDNS and telemetry disabled.
+
+```powershell
+python -B -u blockchain/tests/phase8-local.py --node blockchain/target/release/solochain-template-node.exe --chain-spec ./saved-local.raw.json --network-backend litep2p
+```
+
+Supply an export made with `export-chain-spec --chain local --raw` from the binary that established that local genesis. The harness creates fresh validator stores. See the [transport decision](RUST_DEPENDENCY_AUDIT.md#transport-update-and-backport-evaluation) for the limits of this profile.
+
 ### Settlement and negative cases
 
 Start a fresh single-validator `dev` chain using [the local command](BUILD_AND_RUN.md) and stop it after the test. The script requires the development chain name and restricts its RPC to numeric loopback. It deliberately submits malformed test inputs using public development accounts. Use no real funds or credentials.
