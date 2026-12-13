@@ -12,4 +12,22 @@ Start with the official template and keep Aura for block authoring and GRANDPA f
 
 ## License evidence
 
-The template root LICENSE and each member package declare Unlicense. The workspace package metadata lists MIT-0, and some source files, including the genesis presets, carry Apache-2.0 headers. Published SDK packages have their own licenses. For example, the inspected FRAME and Wasm builder crates use Apache-2.0, and the inspected SDK client crates declare GPL-3.0-or-later with the Classpath exception. Preserve upstream files, license headers, and notices during import. Review the resolved dependency licenses and distribution obligations before packaging a public release.
+Rechecked on 2026-12-11 against the pinned upstream commit. The current `blockchain/LICENSE`, the initial Anonchamed commit `1546e3a`, and the upstream `LICENSE` share Git blob `cf1ab25da0349f84a3fdd40032f0ce99db813b8b`. The upstream text is the Unlicense. [Pinned upstream LICENSE](https://github.com/paritytech/polkadot-sdk-solochain-template/blob/620fd9445943d470a107232ed83d9fd842025277/LICENSE)
+
+- Upstream `[workspace.package]` metadata declares `MIT-0`. Its node, runtime, and template pallet each explicitly declare `Unlicense` at package level. Cargo exposes those explicit values for the local packages. The local `pallet-resource-economy` also declares `Unlicense` and is absent from the upstream template. [Upstream workspace manifest](https://github.com/paritytech/polkadot-sdk-solochain-template/blob/620fd9445943d470a107232ed83d9fd842025277/Cargo.toml)
+- Upstream `runtime/src/genesis_config_presets.rs` carries a Parity copyright notice and an `Apache-2.0` SPDX header. The local file preserves both. [Upstream genesis preset](https://github.com/paritytech/polkadot-sdk-solochain-template/blob/620fd9445943d470a107232ed83d9fd842025277/runtime/src/genesis_config_presets.rs)
+- The local Windows-target Cargo metadata reports `sc-service` 0.64.0 and `sc-network` 0.62.0 as `GPL-3.0-or-later WITH Classpath-exception-2.0`, and `frame-support` 50.0.0 and `substrate-wasm-builder` 36.0.0 as `Apache-2.0`. The 1,141 package records include build and development dependencies. Their declarations alone do not establish the contents or redistribution terms of a release binary.
+
+Reproduce the license blob comparison and read the local package metadata from the repository root:
+
+```powershell
+$upstream = Join-Path $env:TEMP ('anonchamed-template-' + [guid]::NewGuid())
+git init --quiet $upstream
+git -C $upstream fetch --quiet --depth=1 https://github.com/paritytech/polkadot-sdk-solochain-template.git 620fd9445943d470a107232ed83d9fd842025277
+git -C $upstream rev-parse 'FETCH_HEAD:LICENSE'
+git rev-parse '1546e3a:blockchain/LICENSE'
+git hash-object --path=blockchain/LICENSE blockchain/LICENSE
+cargo +1.100.1-x86_64-pc-windows-msvc metadata --offline --locked --manifest-path blockchain/Cargo.toml --filter-platform x86_64-pc-windows-msvc --format-version 1
+```
+
+Preserve the upstream license file and per-file notices. A public binary release still needs an inventory for the exact release targets and features, with the applicable dependency license texts, notices, and source obligations. A separate decision covers licensing of Anonchamed additions to the settlement node.

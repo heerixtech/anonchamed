@@ -103,6 +103,7 @@ frame-try-runtime = { version = "0.56.0", default-features = false }
 pallet-aura = { version = "50.0.0", default-features = false }
 pallet-balances = { version = "52.0.0", default-features = false }
 pallet-grandpa = { version = "51.0.0", default-features = false }
+pallet-session = { version = "51.0.0", default-features = false }
 pallet-sudo = { version = "51.0.0", default-features = false }
 pallet-timestamp = { version = "50.0.0", default-features = false }
 pallet-transaction-payment-rpc-runtime-api = { version = "51.0.0", default-features = false }
@@ -124,4 +125,8 @@ panic = "unwind"
 codegen-units = 1
 inherits = "release"
 lto = true
+
+[patch.crates-io]
+multibase = { path = "third-party/multibase" }
+sc-service = { path = "third-party/sc-service" }
 
