@@ -127,6 +127,7 @@ inherits = "release"
 lto = true
 
 [patch.crates-io]
+libp2p-websocket = { path = "third-party/libp2p-websocket" }
 multibase = { path = "third-party/multibase" }
 sc-service = { path = "third-party/sc-service" }
 
