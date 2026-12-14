@@ -127,7 +127,13 @@ inherits = "release"
 lto = true
 
 [patch.crates-io]
-libp2p-websocket = { path = "third-party/libp2p-websocket" }
+sc-cli = { path = "third-party/sc-cli" }
 multibase = { path = "third-party/multibase" }
 sc-service = { path = "third-party/sc-service" }
-
+sc-network = { path = "third-party/sc-network" }
+sc-network-types = { path = "third-party/sc-network-types" }
+sc-telemetry = { path = "third-party/sc-telemetry" }
+anonchamed-stream-queue = { path = "third-party/anonchamed-stream-queue" }
+libp2p-kad = { path = "third-party/libp2p-kad" }
+libp2p-identify = { path = "third-party/libp2p-identify" }
+libp2p-request-response = { path = "third-party/libp2p-request-response" }

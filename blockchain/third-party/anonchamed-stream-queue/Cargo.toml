@@ -1,0 +1,12 @@
+[package]
+name = "anonchamed-stream-queue"
+version = "0.1.0"
+edition = "2021"
+license = "Apache-2.0"
+publish = false
+
+[dependencies]
+futures-util = "0.3.34"
+futures-timer = "3.0.3"
+
+[workspace]

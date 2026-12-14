@@ -1,0 +1,144 @@
+{
+  "tag": "settlement-2026.12.15-rc.4",
+  "scope": "Local Windows x64 and Ubuntu 24.04 WSL on one PC, fixed paths and pinned native libraries",
+  "zip_sha256": "b7463467e9ec5e62d505b2b9ba28c7761e047ee4a0be8b04ba848a11f5074bd0",
+  "payloads": {
+    "LICENSE-GPL-3.0.txt": "aab56b4a581fc1c50b7c782eacf2fc8be05a47cd98e4bf4d836dd9b6dd9c86f4",
+    "RELEASE-NOTES.md": "e4cce7995a7da2898afeb970110727a9bca4ef659d3518f565de72e257fa6f3c",
+    "anonchamed-settlement-bounded-streams-source.tar.gz": "fc9f9dc369a9f7ed581c9d53ace3988da83716c8f8f524c9f91bdb7e5daf646b",
+    "anonchamed-settlement-bounded-streams-third-party-licenses.zip": "c97b29fb765e0d5976fcf9d562f54287e337f3667ed49120351d123e3f7a8ced",
+    "solochain-template-node-linux-x86_64": "33ef00d0ecefd02211958b9a0a3af9558a1f22808210204831179eac5b8d7673",
+    "solochain-template-node-windows-x64.exe": "46f6caf016b59ca077710a16980c1c9b16faa0a466f8196b7d60319e873b5c57"
+  },
+  "builds": {
+    "windows": {
+      "clean_build_sha256": [
+        "46f6caf016b59ca077710a16980c1c9b16faa0a466f8196b7d60319e873b5c57",
+        "46f6caf016b59ca077710a16980c1c9b16faa0a466f8196b7d60319e873b5c57"
+      ],
+      "packaged_script_check": {
+        "distribution": {
+          "name": "solochain-template-node-windows-x64.exe",
+          "sha256": "46f6caf016b59ca077710a16980c1c9b16faa0a466f8196b7d60319e873b5c57",
+          "size": 70699520,
+          "version": "solochain-template-node-windows-x64.exe 0.0.0-ffd018bcfa3",
+          "runtime": {
+            "bytes": 430768,
+            "sha256": "3a1768eabeb591c86acb07fcd6d0ee88ead4dd5b02dca9c578160755a1622eb2",
+            "remaining_raw_genesis_sha256": "34b7e84608ab5e26394c7d7ca616c4e5b81e0118c0cfbc12f7083c39079e7d3f"
+          }
+        },
+        "rebuilt": {
+          "name": "rebuilt.exe",
+          "sha256": "46f6caf016b59ca077710a16980c1c9b16faa0a466f8196b7d60319e873b5c57",
+          "size": 70699520,
+          "version": "rebuilt.exe 0.0.0-ffd018bcfa3",
+          "runtime": {
+            "bytes": 430768,
+            "sha256": "3a1768eabeb591c86acb07fcd6d0ee88ead4dd5b02dca9c578160755a1622eb2",
+            "remaining_raw_genesis_sha256": "34b7e84608ab5e26394c7d7ca616c4e5b81e0118c0cfbc12f7083c39079e7d3f"
+          }
+        },
+        "sha256_match": true,
+        "byte_match": true,
+        "runtime_and_genesis_match": true,
+        "compilations": 971
+      }
+    },
+    "linux": {
+      "clean_build_sha256": [
+        "33ef00d0ecefd02211958b9a0a3af9558a1f22808210204831179eac5b8d7673",
+        "33ef00d0ecefd02211958b9a0a3af9558a1f22808210204831179eac5b8d7673"
+      ],
+      "packaged_script_check": {
+        "distribution": {
+          "name": "solochain-template-node-linux-x86_64",
+          "sha256": "33ef00d0ecefd02211958b9a0a3af9558a1f22808210204831179eac5b8d7673",
+          "size": 104267272,
+          "version": "solochain-template-node-linux-x86_64 0.0.0-ffd018bcfa3",
+          "runtime": {
+            "bytes": 430522,
+            "sha256": "939ae39512e0852d4bc055540a523d3d7656368f689a3813390ab1d9c6c565e0",
+            "remaining_raw_genesis_sha256": "34b7e84608ab5e26394c7d7ca616c4e5b81e0118c0cfbc12f7083c39079e7d3f"
+          }
+        },
+        "rebuilt": {
+          "name": "rebuilt",
+          "sha256": "33ef00d0ecefd02211958b9a0a3af9558a1f22808210204831179eac5b8d7673",
+          "size": 104267272,
+          "version": "rebuilt 0.0.0-ffd018bcfa3",
+          "runtime": {
+            "bytes": 430522,
+            "sha256": "939ae39512e0852d4bc055540a523d3d7656368f689a3813390ab1d9c6c565e0",
+            "remaining_raw_genesis_sha256": "34b7e84608ab5e26394c7d7ca616c4e5b81e0118c0cfbc12f7083c39079e7d3f"
+          }
+        },
+        "sha256_match": true,
+        "byte_match": true,
+        "runtime_and_genesis_match": true,
+        "compilations": 955
+      }
+    }
+  },
+  "rehearsal": {
+    "windows_sha256": "46f6caf016b59ca077710a16980c1c9b16faa0a466f8196b7d60319e873b5c57",
+    "linux_sha256": "33ef00d0ecefd02211958b9a0a3af9558a1f22808210204831179eac5b8d7673",
+    "windows_wsl_finality_exit": 0,
+    "windows_dns_wss_exit": 0,
+    "linux_dns_wss_exit": 0,
+    "linux_mdns_exit": 0,
+    "shared_spec_sha256": "EA5944EA9D9AB953ED7F87154E08E8272FB8E1F29A627FF827314273516E0B7D"
+  },
+  "finality": [
+    {
+      "spec_sha256": "ea5944ea9d9ab953ed7f87154e08e8272fb8e1f29a627ff827314273516e0b7d"
+    },
+    {
+      "initial": {
+        "height": 4,
+        "block": "0x5758817f4f8470faa01af13703afc5be560e0151b88b821ca23215843ad4bf12"
+      },
+      "genesis": "0x68140d64384d08b40dcc3733db1c6f872de847298c1e02ecd7828dc3e5f72bce"
+    },
+    {
+      "windows_validator_offline": {
+        "height": 7,
+        "block": "0x44da5fbf96bb6c941dda46f9aabf182bab6a75a0232a52d8db95400e06945412"
+      }
+    },
+    {
+      "after_windows_return": {
+        "height": 8,
+        "block": "0x03fc732a15926a005a358a3297c3c6532da1ff14f762e308e3df431065ecac01"
+      },
+      "after_linux_restart": {
+        "height": 9,
+        "block": "0x289e3a7808b3221f461f536f1919c128df5cccf47d7e6640a6c91d0a3b664d74"
+      }
+    },
+    {
+      "windows_shutdown": {
+        "signal": "Ctrl+C",
+        "exit_code": 0,
+        "seconds": 0.156
+      },
+      "linux_shutdown": {
+        "signal": "SIGTERM",
+        "exit_code": 0,
+        "seconds": 0.187
+      },
+      "windows_restart_peer_id_preserved": true,
+      "linux_restart_peer_id_preserved": true,
+      "windows_after_restart_shutdown": {
+        "signal": "Ctrl+C",
+        "exit_code": 0,
+        "seconds": 0.141
+      },
+      "linux_after_restart_shutdown": {
+        "signal": "SIGTERM",
+        "exit_code": 0,
+        "seconds": 0.187
+      }
+    }
+  ]
+}

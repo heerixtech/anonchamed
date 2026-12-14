@@ -1,0 +1,5 @@
+b7463467e9ec5e62d505b2b9ba28c7761e047ee4a0be8b04ba848a11f5074bd0  anonchamed-settlement-bounded-streams-deterministic-candidate.zip
+4c151bc01018e60783b5cf952e1f3879fd380d58c17e5412cd8090555003bf3a  anonchamed-settlement-bounded-streams-deterministic-candidate.zip.sha256
+fc9f9dc369a9f7ed581c9d53ace3988da83716c8f8f524c9f91bdb7e5daf646b  anonchamed-settlement-bounded-streams-source.tar.gz
+c97b29fb765e0d5976fcf9d562f54287e337f3667ed49120351d123e3f7a8ced  anonchamed-settlement-bounded-streams-third-party-licenses.zip
+6c69fbb73c20cc8d849ccd2cf76b5bcc31d2af01844e43fa38d1ee90978e5772  settlement-2026.12.15-rc.4-evidence.json
